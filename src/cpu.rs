@@ -9,7 +9,7 @@ use std::{
 use ratatui::{
     Frame,
     layout::{Constraint, Direction, Layout, Rect},
-    style::{Style, Stylize},
+    style::Style,
     text::Line,
     widgets::{Bar, BarChart, BarGroup, Block, Borders, Padding},
 };
@@ -98,7 +98,7 @@ impl CPU {
                 let frequency = match CPU::read_frequency(&path) {
                     Ok(frequency) => Some(frequency),
                     Err(e) => {
-                        error!("Failed to read from {}", &path.display());
+                        error!("Failed to read from {}", path.display());
                         error!("{}", e);
                         None
                     }

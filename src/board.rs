@@ -6,7 +6,7 @@ use anyhow::{Context, Result};
 use ratatui::{
     Frame,
     layout::{Constraint, Rect},
-    style::{Style, Stylize},
+    style::Style,
     widgets::{Block, BorderType, Borders, Cell, Padding, Row, Table},
 };
 use regex::Regex;

@@ -6,13 +6,11 @@ license = "GPL-3.0"
 edition = "2024"
 description = "TUI for monitoring Nvidia jetson boards"
 readme = "Readme.md"
-homepage = "https://github.com/pythops/tegratop"
 repository = "https://github.com/pythops/tegratop"
 
 [dependencies]
-ratatui = "0.29"
-strum = { version = "0.27", features = ["derive"] }
-strum_macros = "0.27"
+ratatui = "0.30"
+strum = { version = "0.28", features = ["derive"] }
 regex = "1"
 libc = "0.2"
 anyhow = "1"

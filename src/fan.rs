@@ -6,12 +6,11 @@ use std::{
     fs::{self, File},
     io::{Read, Seek},
 };
-use strum_macros::Display;
 
 use ratatui::{
     Frame,
     layout::{Constraint, Rect},
-    style::{Style, Stylize},
+    style::Style,
     widgets::{Block, Borders, Padding, Row, Table},
 };
 
@@ -33,7 +32,7 @@ struct FanProfile {
     value: Profile,
 }
 
-#[derive(Debug, Display)]
+#[derive(Debug, strum::Display)]
 enum Profile {
     Quiet,
     Cool,
@@ -52,7 +51,7 @@ impl FanRPM {
             if entry_path.join("rpm").exists() {
                 let rpm_file_path = entry_path.join("rpm");
                 let mut file = File::open(&rpm_file_path)
-                    .context(format!("Failed to read from {}", &rpm_file_path.display()))?;
+                    .context(format!("Failed to read from {}", rpm_file_path.display()))?;
                 let mut buffer = String::new();
                 file.read_to_string(&mut buffer)?;
 

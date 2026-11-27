@@ -1,13 +1,8 @@
-use crate::{
-    app::{App, AppResult},
-    event::EventHandler,
-    ui,
-};
-use ratatui::Terminal;
-use ratatui::crossterm::{
-    event::DisableMouseCapture,
-    terminal::{self, LeaveAlternateScreen},
-};
+use crate::{app::App, event::EventHandler, ui};
+use ratatui::crossterm::terminal::{self, LeaveAlternateScreen};
+use ratatui::{Terminal, crossterm::cursor::SetCursorStyle};
+
+use anyhow::Result;
 use ratatui::{
     backend::Backend,
     crossterm::{event::EnableMouseCapture, terminal::EnterAlternateScreen},
@@ -25,7 +20,11 @@ impl<B: Backend> Tui<B> {
         Self { terminal, events }
     }
 
-    pub fn init(&mut self) -> AppResult<()> {
+    pub fn init(&mut self) -> Result<()>
+    where
+        <B as Backend>::Error: Sync + Send,
+        <B as Backend>::Error: 'static,
+    {
         terminal::enable_raw_mode()?;
         ratatui::crossterm::execute!(io::stdout(), EnterAlternateScreen, EnableMouseCapture)?;
 
@@ -40,18 +39,30 @@ impl<B: Backend> Tui<B> {
         Ok(())
     }
 
-    pub fn draw(&mut self, app: &mut App) -> AppResult<()> {
+    pub fn draw(&mut self, app: &mut App) -> Result<()>
+    where
+        <B as Backend>::Error: Sync + Send,
+        <B as Backend>::Error: 'static,
+    {
         self.terminal.draw(|frame| ui::render(app, frame))?;
         Ok(())
     }
 
-    fn reset() -> AppResult<()> {
+    fn reset() -> Result<()> {
         terminal::disable_raw_mode()?;
-        ratatui::crossterm::execute!(io::stdout(), LeaveAlternateScreen, DisableMouseCapture)?;
+        ratatui::crossterm::execute!(
+            io::stdout(),
+            LeaveAlternateScreen,
+            SetCursorStyle::DefaultUserShape
+        )?;
         Ok(())
     }
 
-    pub fn exit(&mut self) -> AppResult<()> {
+    pub fn exit(&mut self) -> Result<()>
+    where
+        <B as Backend>::Error: Sync + Send,
+        <B as Backend>::Error: 'static,
+    {
         Self::reset()?;
         self.terminal.show_cursor()?;
         Ok(())

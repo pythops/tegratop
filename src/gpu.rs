@@ -3,7 +3,7 @@ use log::error;
 use ratatui::{
     Frame,
     layout::{Constraint, Direction, Layout, Rect},
-    style::{Style, Stylize},
+    style::Style,
     text::Line,
     widgets::{Bar, BarChart, BarGroup, Block, Borders, Cell, Padding, Row, Table},
 };

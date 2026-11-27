@@ -8,7 +8,7 @@ use std::{
 use ratatui::{
     Frame,
     layout::{Constraint, Direction, Layout, Rect},
-    style::{Style, Stylize},
+    style::Style,
     widgets::{Block, Borders, Cell, Padding, Row, Table},
 };
 use regex::Regex;
@@ -267,7 +267,7 @@ impl Power {
             Cell::new("Mode").style(Style::default().bold()),
             Cell::new(match &self.nvpmode {
                 Some(nvpmode) => match &nvpmode.mode {
-                    Some(mode) => format!("{}W", &mode.name),
+                    Some(mode) => format!("{}W", mode.name),
                     None => " - ".to_string(),
                 },
                 None => " - ".to_string(),

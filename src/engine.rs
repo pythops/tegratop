@@ -1,16 +1,14 @@
 use ratatui::{
     Frame,
     layout::{Constraint, Direction, Layout, Rect},
-    style::{Style, Stylize},
+    style::Style,
     widgets::{Block, Borders, Padding, Row, Table},
 };
 use std::fs;
 use std::path::Path;
 use strum::IntoEnumIterator;
-use strum_macros::Display;
-use strum_macros::EnumIter;
 
-#[derive(EnumIter, Display, Debug, Default, PartialEq)]
+#[derive(strum::EnumIter, strum::Display, Debug, Default, PartialEq)]
 pub enum HWName {
     #[default]
     APE,
@@ -30,7 +28,7 @@ pub struct Engine {
     pub hws: Vec<HW>,
 }
 
-#[derive(Debug, Default, Display)]
+#[derive(Debug, Default, strum::Display)]
 pub enum HWState {
     #[default]
     Idle,
